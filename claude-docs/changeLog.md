@@ -9,6 +9,10 @@ tags:
 > 날짜는 KST 절대일자. **PR 번호는 적지 않는다** — squash 머지 커밋 제목의 `(#N)`이 단일 출처다(이유: [CLAUDE.md 「changeLog 규약」](../CLAUDE.md)). PR을 찾으려면 제목으로 `git log --grep`.
 > 관련: [plan.md](plan.md) · [troubleshooting.md](troubleshooting.md)
 
+## 2026-12-23 · 의존성 버전 올림 — next · vite · cross-spawn
+
+**무엇을** — next·eslint-config-next 16.2.10 → 16.4.6, vite 8.1.4 → 8.1.7, cross-spawn 7.0.6 → 7.1.2. 소스 코드 변경 없음.
+
 ## 2026-09-25 · 트러블슈팅 검사기 legacy: 면제 반영
 
 **왜** — 전역 템플릿 검사기에 `legacy:` 면제(옛 형식 항목을 필수 필드 검사에서 제외)가 추가돼, 이 프로젝트 사본이 다시 뒤처졌다.
