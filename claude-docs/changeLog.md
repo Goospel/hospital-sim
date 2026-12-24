@@ -9,6 +9,10 @@ tags:
 > 날짜는 KST 절대일자. **PR 번호는 적지 않는다** — squash 머지 커밋 제목의 `(#N)`이 단일 출처다(이유: [CLAUDE.md 「changeLog 규약」](../CLAUDE.md)). PR을 찾으려면 제목으로 `git log --grep`.
 > 관련: [plan.md](plan.md) · [troubleshooting.md](troubleshooting.md)
 
+## 2026-12-24 · 의존성 버전 올림 — vitest · typescript-eslint · browserslist 외
+
+**무엇을** — vitest 4.1.10 → 4.1.12, typescript-eslint 8.64.0 → 8.77.0(minimatch 10.2.5 → 11.0.22), browserslist 4.28.6 → 4.30.0, baseline-browser-mapping 2.10.43 → 2.11.46, source-map-js 1.2.1 → 1.3.0, nanoid 3.3.16 → 3.3.20, js-yaml 4.3.0 → 4.3.3, brace-expansion 1.1.16 → 1.1.22 · 5.0.7 → 5.1.6. `package-lock.json`만 바뀌고 `package.json`과 소스 코드 변경 없음.
+
 ## 2026-12-23 · 의존성 버전 올림 — next · vite · cross-spawn
 
 **무엇을** — next·eslint-config-next 16.2.10 → 16.4.6, vite 8.1.4 → 8.1.7, cross-spawn 7.0.6 → 7.1.2. 소스 코드 변경 없음.

@@ -38,6 +38,7 @@ NAN 2026 (NHN Game × AI 해커톤) **사전 과제 제출**. 마감: **2026-08-
 - **연속 시간 흐름 — 콜 사이가 흐른다**: RECEIVING이 "정지가 기본이고 움직임이 예외"인 슬라이드쇼였다. 시계를 게임 1분 = 50ms로 늦추고 캡을 없애(콜 사이 0.48초 → 6초, `useHospitalClock`) 콜과 콜 사이가 끊기지 않고 흐른다. 시계만 늦추면 자유 의사가 복도에 서 있어 "느려진 정지 화면"이 되므로, 유휴 배회(`wanderTiming` — 아바타 안쪽 `transform`)와 배경 보행자(`ambientWalkers` — 조명 파생 주간 5/석양 2/야간 0, MapScene 밖 별도 레이어)를 **게임 시계와 분리된 CSS 층**으로 세웠다 — 결정 대기로 시계가 멈춰도 병원은 계속 돈다. 콜 카드는 도착해야 뜨고(`CallCard` 분리 — 마감 흐름에선 `queue[index]`가 undefined), 하루의 끝은 `session.ts`가 이미 계산해 내일 아침으로 넘기던 마감 초과 점유(`dayEndMin`)를 읽어 19시를 넘겨 재생한다(새 숫자 0개). 게임 로직(receiving·adjudicate·daysim·session) 0줄. 설계 [spec](../docs/superpowers/specs/2026-07-23-continuous-clock-design.md)·[플랜](../docs/superpowers/plans/2026-07-23-continuous-clock.md)
 - **PR 게이트 CI — 머지 전 검사기**: `npm test`가 도는 곳이 배포 워크플로(`on: push: main`) 하나뿐이라 **머지된 뒤에야** 돌았고, 머지 전 실질 게이트는 "돌렸다고 말하는 것"뿐이었다. `on: pull_request`로 lint → test → build를 도는 `.github/workflows/ci.yml` 신설(빌드는 타입 검사용 — vitest는 transpile-only). 문서 태그 하나가 빠지면 커밋이 거부되는데 테스트가 깨진 코드는 통과하던 비대칭을 없앴다. ⏸ **LLM 리뷰 봇은 의도적 보류** — 결정론 검사가 비어 있는 상태에서 확률적 리뷰를 얹으면 오탐 노이즈가 먼저 쌓이고, 추가 비용을 들일 만큼 리뷰가 부족하지 않다는 판단(2026-07-30). 검사할 축이 생기면 LLM이 아니라 테스트·검사기로 옮긴다. [T-110](troubleshooting/T-110.md)
 - **의존성 버전 올림** (2026-12-23): next·eslint-config-next 16.4.6 · vite 8.1.7 · cross-spawn 7.1.2
+- **의존성 버전 올림** (2026-12-24): vitest 4.1.12 · typescript-eslint 8.77.0 · browserslist 4.30.0 · source-map-js 1.3.0 · nanoid 3.3.20 외 — 잠금 파일만
 
 ### 🔜 다음
 
