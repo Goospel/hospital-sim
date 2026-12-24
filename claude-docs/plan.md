@@ -39,6 +39,7 @@ NAN 2026 (NHN Game × AI 해커톤) **사전 과제 제출**. 마감: **2026-08-
 - **PR 게이트 CI — 머지 전 검사기**: `npm test`가 도는 곳이 배포 워크플로(`on: push: main`) 하나뿐이라 **머지된 뒤에야** 돌았고, 머지 전 실질 게이트는 "돌렸다고 말하는 것"뿐이었다. `on: pull_request`로 lint → test → build를 도는 `.github/workflows/ci.yml` 신설(빌드는 타입 검사용 — vitest는 transpile-only). 문서 태그 하나가 빠지면 커밋이 거부되는데 테스트가 깨진 코드는 통과하던 비대칭을 없앴다. ⏸ **LLM 리뷰 봇은 의도적 보류** — 결정론 검사가 비어 있는 상태에서 확률적 리뷰를 얹으면 오탐 노이즈가 먼저 쌓이고, 추가 비용을 들일 만큼 리뷰가 부족하지 않다는 판단(2026-07-30). 검사할 축이 생기면 LLM이 아니라 테스트·검사기로 옮긴다. [T-110](troubleshooting/T-110.md)
 - **의존성 버전 올림** (2026-12-23): next·eslint-config-next 16.4.6 · vite 8.1.7 · cross-spawn 7.1.2
 - **의존성 버전 올림** (2026-12-24): vitest 4.1.12 · typescript-eslint 8.77.0 · browserslist 4.30.0 · source-map-js 1.3.0 · nanoid 3.3.20 외 — 잠금 파일만
+- **의존성 버전 올림** (2026-12-24): zod 4.6.7 · semver 6.3.2 · 7.8.6 — 잠금 파일만
 
 ### 🔜 다음
 
